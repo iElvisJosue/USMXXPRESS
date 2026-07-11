@@ -216,10 +216,11 @@
   text-align: left !important;
 }
 .Actual {
-  background-color: var(--ColorVerde);
   color: var(--ColorBlanco);
+  background-color: var(--ColorVerde);
   font-weight: bold;
   padding: 2px 5px;
+  font-size: clamp(10px, 2vw, 12px);
   border-radius: 5px;
   letter-spacing: 1px;
   text-transform: uppercase;

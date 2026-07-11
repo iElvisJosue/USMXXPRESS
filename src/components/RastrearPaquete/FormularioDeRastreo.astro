@@ -93,7 +93,7 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
   // const SERVIDOR_PETICIONES = "http://localhost:4000/api/web";
   // OBTENEMOS EL CONTENEDOR DE LA INFORMACIÓN DE UN PAQUETE
   const ContenedorDeInformacion = document.querySelector(
-    ".FormularioDeRastreo__Informacion"
+    ".FormularioDeRastreo__Informacion",
   );
   /** Obtenemos el idioma del navegador **/
   const IdiomaActual = document.documentElement.lang || "es";
@@ -146,12 +146,14 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
       en: "Package search error illustration",
     },
   };
+
   /** Agregamos el evento de teclado al presionar la tecla enter **/
   InputDeBusqueda.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && InputDeBusqueda.value) {
       BuscarInformacionDeUnPaquete();
     }
   });
+
   /** Obtenemos el modal de rastreo asignado **/
   const ModalRastreoAsignado = document.getElementById("ModalRastreoAsignado");
   ModalRastreoAsignado.addEventListener("click", () => {
@@ -161,6 +163,7 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
   ContenedorModal.addEventListener("click", (e) => {
     e.stopPropagation();
   });
+
   /** Obtenemos el botón que cerrará el modal de rastreo asignado **/
   const BtnCerrarModal = document.getElementById("BotonCerrarModal");
   BtnCerrarModal.addEventListener("click", () => {
@@ -182,19 +185,24 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
           headers: {
             "Content-Type": "application/json",
           },
-        }
+        },
       );
       const data = await res.json();
       if (data.InformacionGeneral) {
         MostrarInformacionDeUnPaquete(data);
-        /** Si ya hay un número de rastreo, mostramos un modal **/
-        const { RastreoPedido } = data.InformacionGeneral;
-        if (RastreoPedido) {
-          const { NombrePaqueteria, RastreoPedido } = data.InformacionGeneral;
-          MostrarModalDeRastreo({
-            Paqueteria: NombrePaqueteria,
-            Rastreo: RastreoPedido,
-          });
+        const { MovimientosDelPedido, InformacionGeneral } = data;
+
+        /** Solo mostraremos el modal de rastreo asignado, si el pedido no ha sido entregado
+         * y además hay un número de rastreo **/
+        const FueEntregado = MovimientosDelPedido.some(
+          (e) => e.idMovimiento === 9,
+        );
+
+        if (!FueEntregado && InformacionGeneral.RastreoPedido) {
+          MostrarModalDeRastreo(
+            InformacionGeneral.NombrePaqueteria,
+            InformacionGeneral.RastreoPedido,
+          );
         }
       } else {
         MostrarInformacionNoEncontrada();
@@ -203,9 +211,9 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
       MostrarMensajeDeError();
     }
   };
-  const MostrarModalDeRastreo = ({ Paqueteria, Rastreo }) => {
+  const MostrarModalDeRastreo = (Paqueteria, Rastreo) => {
     /** Obtenemos el url de la paqueteria **/
-    const URLPaqueteria = ObtenerUrlPaqueteria({ Paqueteria, Rastreo });
+    const URLPaqueteria = ObtenerUrlPaqueteria(Paqueteria, Rastreo);
     /** Primero cambiamos los textos **/
     const PaqueteriaParrafo = document.getElementById("PaqueteriaParrafo");
     const NumeroDeRastreo = document.getElementById("NumeroDeRastreo");
@@ -218,7 +226,7 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
     /** Una vez que cambiamos los textos, mostramos el modal **/
     ModalRastreoAsignado.classList.add("Activo");
   };
-  const ObtenerUrlPaqueteria = ({ Paqueteria, Rastreo }) => {
+  const ObtenerUrlPaqueteria = (Paqueteria, Rastreo) => {
     /** Creamos una lista de URLS para cada paqueteria **/
     const UrlsPaqueterias = {
       FedEx: `https://www.fedex.com/fedextrack/?trknbr=${Rastreo}`,
@@ -284,7 +292,7 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
       <p class="USMX__Parrafos Gris IzquierdaMovimiento">
         ${DetallesMovimiento}
       </p>
-    </li>`
+    </li>`,
   ).join("")}
 </ul>
     `;
