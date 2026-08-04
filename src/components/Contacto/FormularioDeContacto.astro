@@ -220,7 +220,7 @@ import "../../styles/Contacto/FormularioDeContacto.css";
     EstadosDelCorreo[0].classList.add("Mostrar");
 
     try {
-      const res = await fetch(`${SERVIDOR_PETICIONES}/sistema/EnviarCorreo`, {
+      const res = await fetch(`${SERVIDOR_PETICIONES}/sistema/correo/nuevo`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
