@@ -18,33 +18,52 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
     <button
       class="ModalRastreoAsignado__Contenedor--Cerrar"
       id="BotonCerrarModal"
-      set:html={listaSVG({ SVG: "CERRAR", Tamaño: "16", Box: "0 0 16 16" })}
+      set:html={listaSVG({
+        SVG: "CERRAR",
+        Tamaño: "16",
+        Box: "0 0 16 16",
+        Color: "#adadad",
+      })}
     />
     <Image
       src={imagenes.BuenasNoticias.Imagen}
       alt={DiccionarioModalRastreoAsignado.AltImgEnPaqueteria[Idioma]}
       class="ModalRastreoAsignado__Contenedor--Imagen"
       loading="eager"
+      id="LogoPaqueteria"
     />
-    <p class="ModalRastreoAsignado__Contenedor--Titulo">
-      {DiccionarioModalRastreoAsignado.Titulo[Idioma]}
+    <p class="ModalRastreoAsignado__Contenedor--Titulo" id="TituloModal">
+      <!-- {DiccionarioModalRastreoAsignado.Titulo[Idioma]} -->
     </p>
     <p class="ModalRastreoAsignado__Contenedor--Parrafo">
       {DiccionarioModalRastreoAsignado.ParrafoUno[Idioma]}
-    </p>
-    <p class="ModalRastreoAsignado__Contenedor--Parrafo">
-      {DiccionarioModalRastreoAsignado.ParrafoDos[Idioma]}
       <b id="PaqueteriaParrafo">Paquetería.</b>
-      {DiccionarioModalRastreoAsignado.ParrafoTres[Idioma]}
+      {DiccionarioModalRastreoAsignado.ParrafoDos[Idioma]}
     </p>
-    <p class="ModalRastreoAsignado__Contenedor--Parrafo">
-      {DiccionarioModalRastreoAsignado.NumeroRastreo[Idioma]}
-      <b id="NumeroDeRastreo">000000</b>
-    </p>
+    <div class="ModalRastreoAsignado__Contenedor--NumeroRastreo">
+      <span class="ModalRastreoAsignado__Contenedor--NumeroRastreo--Detalles">
+        <p>Tu número de rastreo</p>
+        <b id="NumeroDeRastreo">-</b>
+      </span>
+      <span
+        class="ModalRastreoAsignado__Contenedor--NumeroRastreo--Copiar"
+        id="BotonCopiarRastreo"
+      >
+        <p
+          set:html={listaSVG({
+            SVG: "COPIAR",
+            Tamaño: "16",
+          })}
+        >
+          <p id="TextoCopiar">
+            {DiccionarioModalRastreoAsignado.Copiar[Idioma]}
+          </p>
+        </p>
+      </span>
+    </div>
     <section class="ModalRastreoAsignado__Contenedor--Botones">
       <a href="#" target="_blank" id="BotonSeguimiento">
         {DiccionarioModalRastreoAsignado.BotonSeguimiento[Idioma]}
-        <span id="PaqueteriaBoton">Paquetería</span>
       </a>
     </section>
   </div>
@@ -125,6 +144,22 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
       es: "Progreso del envío",
       en: "Shipping progress",
     },
+    RastreoPedido: {
+      es: "Tu envío está con ",
+      en: "Your shipment is with ",
+    },
+    Guia: {
+      es: "Guía",
+      en: "Tracking number",
+    },
+    Continuacion: {
+      es: "El rastreo continúa en su sitio.",
+      en: "Tracking continues on their site.",
+    },
+    Rastrear: {
+      es: "Rastrear",
+      en: "Track",
+    },
     AltImgBusqueda: {
       es: "Ilustración de busqueda de paquetes",
       en: "Package search illustration",
@@ -154,11 +189,6 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
     }
   });
 
-  /** Obtenemos el modal de rastreo asignado **/
-  const ModalRastreoAsignado = document.getElementById("ModalRastreoAsignado");
-  ModalRastreoAsignado.addEventListener("click", () => {
-    CerrarModalRastreoAsignado();
-  });
   const ContenedorModal = document.getElementById("ContenedorModal");
   ContenedorModal.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -199,10 +229,10 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
         );
 
         if (!FueEntregado && InformacionGeneral.RastreoPedido) {
-          MostrarModalDeRastreo(
-            InformacionGeneral.NombrePaqueteria,
-            InformacionGeneral.RastreoPedido,
-          );
+          MostrarModalDeRastreo({
+            paqueteria: InformacionGeneral.NombrePaqueteria,
+            rastreo: InformacionGeneral.RastreoPedido,
+          });
         }
       } else {
         MostrarInformacionNoEncontrada();
@@ -211,32 +241,72 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
       MostrarMensajeDeError();
     }
   };
-  const MostrarModalDeRastreo = (Paqueteria, Rastreo) => {
+  const MostrarModalDeRastreo = ({ paqueteria, rastreo }) => {
     /** Obtenemos el url de la paqueteria **/
-    const URLPaqueteria = ObtenerUrlPaqueteria(Paqueteria, Rastreo);
+    const { url, logo } = ObtenerInformacionPaqueteria({
+      paqueteria,
+      rastreo,
+    });
     /** Primero cambiamos los textos **/
+    const ModalRastreoAsignado = document.getElementById(
+      "ModalRastreoAsignado",
+    );
+    const TituloModal = document.getElementById("TituloModal");
     const PaqueteriaParrafo = document.getElementById("PaqueteriaParrafo");
     const NumeroDeRastreo = document.getElementById("NumeroDeRastreo");
-    const PaqueteriaBoton = document.getElementById("PaqueteriaBoton");
     const BotonSeguimiento = document.getElementById("BotonSeguimiento");
-    PaqueteriaParrafo.textContent = `${Paqueteria}.`;
-    NumeroDeRastreo.textContent = `#${Rastreo}`;
-    PaqueteriaBoton.textContent = Paqueteria;
-    BotonSeguimiento.href = URLPaqueteria || "#";
+    const ImagenPaqueteria = document.getElementById("LogoPaqueteria");
+
+    TituloModal.textContent = `${IdiomaActual === "es" ? "¡" : ""}${paqueteria} ${IdiomaActual === "es" ? "ya tiene tu paquete!" : "has your package!"}`;
+    PaqueteriaParrafo.textContent = `${paqueteria}.`;
+    NumeroDeRastreo.textContent = `${rastreo}`;
+    BotonSeguimiento.href = url;
+    ImagenPaqueteria.src = logo;
+
+    /** Proceso con el botón de copiar rastreo **/
+    const BtnCopiar = document.getElementById("BotonCopiarRastreo");
+    const TextoBtnCopiar = document.getElementById("TextoCopiar");
+    BtnCopiar.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(rastreo);
+
+        TextoBtnCopiar.textContent =
+          IdiomaActual === "es" ? "¡Copiado!" : "Copied!";
+        setTimeout(() => {
+          TextoBtnCopiar.textContent =
+            IdiomaActual === "es" ? "Copiar" : "Copy";
+        }, 2000);
+      } catch (error) {
+        console.error("No se pudo copiar el número:", error);
+      }
+    });
     /** Una vez que cambiamos los textos, mostramos el modal **/
     ModalRastreoAsignado.classList.add("Activo");
   };
-  const ObtenerUrlPaqueteria = (Paqueteria, Rastreo) => {
+  const ObtenerInformacionPaqueteria = ({ paqueteria, rastreo }) => {
     /** Creamos una lista de URLS para cada paqueteria **/
-    const UrlsPaqueterias = {
-      FedEx: `https://www.fedex.com/fedextrack/?trknbr=${Rastreo}`,
+    const url = {
+      FedEx: `https://www.fedex.com/fedextrack/?trknbr=${rastreo}`,
       Estafeta: `https://www.estafeta.com/en/rastrear-envio?rastreo=true`,
-      Paquetexpress: `https://www.paquetexpress.com.mx/rastreo/${Rastreo}`,
-      DHL: `https://www.dhl.com/mx-es/home/rastreo.html?tracking-id=${Rastreo}&submit=1`,
+      Paquetexpress: `https://www.paquetexpress.com.mx/rastreo/${rastreo}`,
+      DHL: `https://www.dhl.com/mx-es/home/rastreo.html?tracking-id=${rastreo}&submit=1`,
     };
-    return UrlsPaqueterias[Paqueteria];
+    const logo = {
+      FedEx: "/logo_fedex.png",
+      Estafeta: "/logo_estafeta.png",
+      Paquetexpress: "/logo_paquetexpress.png",
+      DHL: "/logo_dhl.png",
+      Pendiente: "/logo_pendiente.png",
+    };
+    return {
+      url: url[paqueteria] || "#",
+      logo: logo[paqueteria] || imagenes.BuenasNoticias.Imagen,
+    };
   };
   const CerrarModalRastreoAsignado = () => {
+    const ModalRastreoAsignado = document.getElementById(
+      "ModalRastreoAsignado",
+    );
     ModalRastreoAsignado.classList.remove("Activo");
   };
   const MostrarMensajeDeCarga = () => {
@@ -252,6 +322,7 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
   };
   const MostrarInformacionDeUnPaquete = (InfPaquete) => {
     const { InformacionGeneral, MovimientosDelPedido } = InfPaquete;
+    console.log(InformacionGeneral);
     ContenedorDeInformacion.innerHTML = "";
     ContenedorDeInformacion.innerHTML = `
     <hr class="Divisor" />
@@ -278,9 +349,46 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
       </p>
     </div>
     <hr class="Divisor" />
-    <div class="FomrularioDeRastreo__Informacion--Progreso">
-      <h3 class="USMX__SemiSubtitulos">${DiccionarioDeTextos.Progreso[IdiomaActual]}</h3>
-    </div>
+    <h3 class="USMX__SemiSubtitulos">${DiccionarioDeTextos.Progreso[IdiomaActual]}</h3>
+    ${
+      InformacionGeneral?.RastreoPedido
+        ? `
+    <div class="FormularioDeRastreo__Informacion--Rastreo">
+      <img
+        src=${
+          ObtenerInformacionPaqueteria({
+            paqueteria: InformacionGeneral.NombrePaqueteria,
+            rastreo: InformacionGeneral.RastreoPedido,
+          }).logo
+        }
+        alt=${InformacionGeneral.NombrePaqueteria}
+        class="FormularioDeRastreo__Informacion--Rastreo--Imagen"
+        loading="eager"
+      />
+      <span class="FormularioDeRastreo__Informacion--Rastreo--Detalles">
+        <p>
+          ${DiccionarioDeTextos.RastreoPedido[IdiomaActual]} <b>${InformacionGeneral.NombrePaqueteria}.</b>  
+        </p>
+        <p>
+          ${DiccionarioDeTextos.Guia[IdiomaActual]} <b>${InformacionGeneral.RastreoPedido}</b>
+           • ${DiccionarioDeTextos.Continuacion[IdiomaActual]} 
+        </p>
+      </span>
+      <a
+        href=${
+          ObtenerInformacionPaqueteria({
+            paqueteria: InformacionGeneral.NombrePaqueteria,
+            rastreo: InformacionGeneral.RastreoPedido,
+          }).url
+        }
+        target="_blank"
+        class="FormularioDeRastreo__Informacion--Rastreo--Boton"
+        >
+        ${DiccionarioDeTextos.Rastrear[IdiomaActual]} ↗︎
+      </a>
+    </div>`
+        : ""
+    }
     <ul class="FormularioDeRastreo__Informacion--Movimientos">
   ${MovimientosDelPedido.map(
     ({ FechaCreacionUnion, HoraCreacionUnion, DetallesMovimiento }, index) => `

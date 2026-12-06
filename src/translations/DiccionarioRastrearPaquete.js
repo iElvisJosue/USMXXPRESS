@@ -34,27 +34,27 @@ export const DiccionarioModalRastreoAsignado = {
     en: "Courier illustration",
   },
   Titulo: {
-    es: "¡Buenas noticias!",
-    en: "Good news!",
+    es: "ya tiene tu paquete!",
+    en: "has your package!",
   },
   ParrafoUno: {
-    es: "Tu envío ya está en manos de la paquetería.",
-    en: "Your shipment is now in the hands of the courier.",
+    es: "A partir de ahora, el seguimiento de tu envío se realiza directamente en el sitio web de ",
+    en: "From now on, the tracking of your shipment is done directly on the website of ",
   },
   ParrafoDos: {
-    es: "A partir de este momento, el seguimiento del pedido se realiza en la paquetería",
-    en: "From this point on, order tracking is handled by the courier",
-  },
-  ParrafoTres: {
-    es: "Cualquier duda, no dudes en contactarnos.",
-    en: "If you have any questions, feel free to contact us.",
+    es: "Ahí podrás consultar las actualizaciones de tu paquete.",
+    en: "There you can check the updates of your package.",
   },
   NumeroRastreo: {
-    es: "Número de rastreo:",
-    en: "Tracking number:",
+    es: "Tu número de rastreo:",
+    en: "Your tracking number:",
+  },
+  Copiar: {
+    es: "Copiar",
+    en: "Copy",
   },
   BotonSeguimiento: {
-    es: "Seguir envío en",
-    en: "Track shipment on",
+    es: "Click para seguir envío",
+    en: "Click to track shipment",
   },
 };

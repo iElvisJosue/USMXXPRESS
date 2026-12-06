@@ -10,44 +10,53 @@
 
   z-index: -1;
   opacity: 0;
+  /* Salida: primero se desvanece y, al terminar, pasa al fondo (z-index) */
+  transition:
+    opacity 0.3s ease,
+    z-index 0s linear 0.3s;
 }
 .ModalRastreoAsignado.Activo {
   z-index: 1000;
   opacity: 1;
+  /* Entrada: el z-index cambia al instante */
+  transition:
+    opacity 0.3s ease,
+    z-index 0s;
 }
 .ModalRastreoAsignado__Contenedor {
   position: relative;
+  padding: 15px;
   width: 500px;
   background-color: var(--ColorBlanco);
-  border-radius: 15px;
-  padding: 10px;
+  border-radius: 20px;
   transform: scale(0);
   opacity: 0;
 
-  animation: Aparecer 0.35s forwards;
+  /* Salida (al quitar .Activo): se encoge y se desvanece */
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.3s ease;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 15px;
 }
-@keyframes Aparecer {
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+/* Entrada (al agregar .Activo): reemplaza al antiguo @keyframes Aparecer */
+.ModalRastreoAsignado.Activo .ModalRastreoAsignado__Contenedor {
+  transform: scale(1);
+  opacity: 1;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s ease;
 }
 .ModalRastreoAsignado__Contenedor--Cerrar {
   position: absolute;
-  top: -20px;
-  right: -20px;
-  width: 40px;
-  height: 40px;
-  background-color: var(--ColorRojo);
+  top: 10px;
+  right: 10px;
   border: none;
-  border-radius: 50%;
-  color: var(--ColorBlanco);
+  background-color: transparent;
   cursor: pointer;
   transition: var(--Transicion);
 
@@ -55,39 +64,77 @@
   place-content: center;
 }
 .ModalRastreoAsignado__Contenedor--Imagen {
-  width: clamp(100px, 15vw, 110px);
-  height: clamp(100px, 15vw, 110px);
+  width: clamp(100px, 20vw, 120px);
+  height: clamp(100px, 20vw, 120px);
+
+  border-radius: 50%;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
 }
 .ModalRastreoAsignado__Contenedor--Titulo {
   text-align: center;
-  font-size: clamp(18px, 2vw, 20px);
+  font-size: clamp(20px, 4.5vw, 24px);
   color: var(--ColorAzulMarino);
   font-weight: 600;
-  text-transform: uppercase;
 }
 .ModalRastreoAsignado__Contenedor--Parrafo {
   width: 100%;
-  text-align: center;
-  font-size: clamp(14px, 2vw, 16px);
+  text-align: start;
+  font-size: clamp(14px, 3.6vw, 16px);
   color: var(--ColorAzulMarino);
 }
 .ModalRastreoAsignado__Contenedor--Parrafo b {
   font-weight: 600;
+}
+.ModalRastreoAsignado__Contenedor--NumeroRastreo {
+  width: 100%;
+  padding: 10px 20px;
+  background-color: var(--BgColor);
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ModalRastreoAsignado__Contenedor--NumeroRastreo--Detalles {
+  flex: 1;
+  text-align: start;
+  color: var(--ColorAzulMarino);
+}
+.ModalRastreoAsignado__Contenedor--NumeroRastreo--Detalles p {
+  font-size: clamp(12px, 3vw, 13px);
+}
+.ModalRastreoAsignado__Contenedor--NumeroRastreo--Detalles b {
+  font-size: clamp(18px, 4.5vw, 22px);
+}
+.ModalRastreoAsignado__Contenedor--NumeroRastreo--Copiar {
+  border-radius: 7.5px;
+  background-color: var(--ColorBlanco);
+  padding: 5px 10px;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.ModalRastreoAsignado__Contenedor--NumeroRastreo--Copiar p {
+  color: var(--ColorGris);
+  font-size: clamp(12px, 3vw, 14px);
 }
 .ModalRastreoAsignado__Contenedor--Botones {
   width: 100%;
 
   display: flex;
   flex-direction: column;
-  text-transform: uppercase;
   gap: 5px;
 }
 .ModalRastreoAsignado__Contenedor--Botones a {
-  height: 50px;
-  border-radius: 10px;
+  height: 60px;
+  border-radius: 17.5px;
   border: none;
-  background: linear-gradient(45deg, var(--ColorAzul), var(--ColorAzulMarino));
-  font-weight: 600;
+  background-color: var(--ColorNegro);
+
   cursor: pointer;
   transition: var(--Transicion);
 
@@ -98,7 +145,8 @@
 }
 .ModalRastreoAsignado__Contenedor--Botones a,
 .ModalRastreoAsignado__Contenedor--Botones span {
-  font-size: clamp(10px, 2vw, 12px);
+  font-weight: 600;
+  font-size: clamp(15px, 3.8vw, 17px);
   color: var(--ColorBlanco);
 }
 .FormularioDeRastreo {
@@ -131,7 +179,7 @@
   border: none;
   font-weight: bold;
   text-transform: uppercase;
-  font-size: 14px;
+  font-size: 16px;
 }
 .FormularioDeRastreo__Input--Input:focus {
   outline: none;
@@ -220,7 +268,7 @@
   background-color: var(--ColorVerde);
   font-weight: bold;
   padding: 2px 5px;
-  font-size: clamp(10px, 2vw, 12px);
+  font-size: 12px;
   border-radius: 5px;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -228,6 +276,51 @@
   /* opacity: 0; */
   animation: animacionAparacion 1s forwards;
   animation-delay: 0.6s;
+}
+.FormularioDeRastreo__Informacion--Rastreo {
+  padding: 10px;
+  width: 100%;
+  min-height: 75px;
+  background-color: var(--ColorAzulMarino);
+  border-radius: 15px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.FormularioDeRastreo__Informacion--Rastreo--Imagen {
+  width: 50px;
+  height: auto;
+  object-fit: contain;
+
+  animation: animacionAparacion 1s forwards;
+  animation-delay: 0.6s;
+}
+.FormularioDeRastreo__Informacion--Rastreo--Detalles {
+  flex: 1;
+}
+.FormularioDeRastreo__Informacion--Rastreo--Detalles p,
+.FormularioDeRastreo__Informacion--Rastreo--Detalles b {
+  color: var(--ColorBlanco);
+  font-size: clamp(12px, 2vw, 14px);
+}
+.FormularioDeRastreo__Informacion--Rastreo--Boton {
+  border-radius: 7.5px;
+  padding: 5px 10px;
+  font-size: clamp(10px, 2vw, 12px);
+  color: var(--ColorAzulMarino);
+  background-color: var(--ColorBlanco);
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.FormularioDeRastreo__Informacion--Rastreo--Boton:hover {
+  transform: scale(0.97)
 }
 .FormularioDeRastreo__Informacion--Movimientos {
   padding-left: 35px;
@@ -277,10 +370,5 @@
 @media (width <= 550px) {
   .ModalRastreoAsignado__Contenedor {
     width: 100%;
-  }
-  .ModalRastreoAsignado__Contenedor--Cerrar {
-    right: 0;
-    top: 0;
-    border-radius: 0 15px 0 15px;
   }
 }
