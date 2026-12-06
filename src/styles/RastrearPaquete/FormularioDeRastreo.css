@@ -288,19 +288,28 @@
   align-items: center;
   gap: 10px;
 }
-.FormularioDeRastreo__Informacion--Rastreo--Imagen {
+.FormularioDeRastreo__Informacion--Rastreo--Informacion {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.FormularioDeRastreo__Informacion--Rastreo--Informacion--Imagen {
   width: 50px;
   height: auto;
   object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid var(--ColorBlanco);
 
   animation: animacionAparacion 1s forwards;
   animation-delay: 0.6s;
 }
-.FormularioDeRastreo__Informacion--Rastreo--Detalles {
+.FormularioDeRastreo__Informacion--Rastreo--Informacion--Detalles {
   flex: 1;
 }
-.FormularioDeRastreo__Informacion--Rastreo--Detalles p,
-.FormularioDeRastreo__Informacion--Rastreo--Detalles b {
+.FormularioDeRastreo__Informacion--Rastreo--Informacion--Detalles p,
+.FormularioDeRastreo__Informacion--Rastreo--Informacion--Detalles b {
   color: var(--ColorBlanco);
   font-size: clamp(12px, 2vw, 14px);
 }
@@ -320,7 +329,7 @@
   justify-content: center;
 }
 .FormularioDeRastreo__Informacion--Rastreo--Boton:hover {
-  transform: scale(0.97)
+  transform: scale(0.97);
 }
 .FormularioDeRastreo__Informacion--Movimientos {
   padding-left: 35px;
@@ -369,6 +378,14 @@
 }
 @media (width <= 550px) {
   .ModalRastreoAsignado__Contenedor {
+    width: 100%;
+  }
+}
+@media (width <= 450px) {
+  .FormularioDeRastreo__Informacion--Rastreo {
+    flex-direction: column;
+  }
+  .FormularioDeRastreo__Informacion--Rastreo--Boton{
     width: 100%;
   }
 }

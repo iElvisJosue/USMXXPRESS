@@ -32,9 +32,7 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
       loading="eager"
       id="LogoPaqueteria"
     />
-    <p class="ModalRastreoAsignado__Contenedor--Titulo" id="TituloModal">
-      <!-- {DiccionarioModalRastreoAsignado.Titulo[Idioma]} -->
-    </p>
+    <p class="ModalRastreoAsignado__Contenedor--Titulo" id="TituloModal"></p>
     <p class="ModalRastreoAsignado__Contenedor--Parrafo">
       {DiccionarioModalRastreoAsignado.ParrafoUno[Idioma]}
       <b id="PaqueteriaParrafo">Paquetería.</b>
@@ -354,26 +352,28 @@ import "../../styles/RastrearPaquete/FormularioDeRastreo.css";
       InformacionGeneral?.RastreoPedido
         ? `
     <div class="FormularioDeRastreo__Informacion--Rastreo">
-      <img
-        src=${
-          ObtenerInformacionPaqueteria({
-            paqueteria: InformacionGeneral.NombrePaqueteria,
-            rastreo: InformacionGeneral.RastreoPedido,
-          }).logo
-        }
-        alt=${InformacionGeneral.NombrePaqueteria}
-        class="FormularioDeRastreo__Informacion--Rastreo--Imagen"
-        loading="eager"
-      />
-      <span class="FormularioDeRastreo__Informacion--Rastreo--Detalles">
-        <p>
-          ${DiccionarioDeTextos.RastreoPedido[IdiomaActual]} <b>${InformacionGeneral.NombrePaqueteria}.</b>  
-        </p>
-        <p>
-          ${DiccionarioDeTextos.Guia[IdiomaActual]} <b>${InformacionGeneral.RastreoPedido}</b>
-           • ${DiccionarioDeTextos.Continuacion[IdiomaActual]} 
-        </p>
-      </span>
+      <div class="FormularioDeRastreo__Informacion--Rastreo--Informacion">
+        <img
+          src=${
+            ObtenerInformacionPaqueteria({
+              paqueteria: InformacionGeneral.NombrePaqueteria,
+              rastreo: InformacionGeneral.RastreoPedido,
+            }).logo
+          }
+          alt=${InformacionGeneral.NombrePaqueteria}
+          class="FormularioDeRastreo__Informacion--Rastreo--Informacion--Imagen"
+          loading="eager"
+        />
+        <span class="FormularioDeRastreo__Informacion--Rastreo--Informacion--Detalles">
+          <p>
+            ${DiccionarioDeTextos.RastreoPedido[IdiomaActual]} <b>${InformacionGeneral.NombrePaqueteria}.</b>  
+          </p>
+          <p>
+            ${DiccionarioDeTextos.Guia[IdiomaActual]} <b>${InformacionGeneral.RastreoPedido}</b>
+            • ${DiccionarioDeTextos.Continuacion[IdiomaActual]} 
+          </p>
+        </span>  
+      </div>
       <a
         href=${
           ObtenerInformacionPaqueteria({
